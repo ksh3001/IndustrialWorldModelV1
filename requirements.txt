@@ -21,3 +21,6 @@ pytest>=8.0
 
 # Corporate networks with SSL inspection: let Python trust the Windows certificate store
 pip-system-certs>=4.0; sys_platform == "win32"
+
+# Downloading sample clips (tools/download_samples.py)
+huggingface_hub>=0.24

@@ -41,6 +41,14 @@ habits matter most: fine-tune on your own tracks and re-run the evaluation with 
 ## Train on real video
 
 ```bash
+# 0. Download 10 clips each from 4 classes (forklift and walkway) into data/samples/
+python tools/download_samples.py --list          # see classes and counts first
+python tools/download_samples.py --per-class 10
+
+# 1. Save tracks from all of them at once
+python tools/log_all_tracks.py --approx 15
+
+# (or one clip at a time / tick "Save tracks for training" on the UI Real video page)
 # 1. Save tracks from your clips (or tick "Save tracks for training" on the UI Real video page)
 python run_camera.py --source data/samples/clip1.mp4 --approx 15 --headless --log-tracks
 python run_camera.py --source data/samples/clip2.mp4 --approx 15 --headless --log-tracks
